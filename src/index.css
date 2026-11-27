@@ -1,0 +1,329 @@
+@import './styles/themes.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Coffee-themed warm palette */
+    --background: 35 20% 97%;
+    --foreground: 25 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Rich coffee brown primary */
+    --primary: 25 45% 35%;
+    --primary-foreground: 35 20% 98%;
+
+    /* Warm cream secondary */
+    --secondary: 35 25% 92%;
+    --secondary-foreground: 25 30% 20%;
+
+    --muted: 35 15% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Warm accent */
+    --accent: 30 40% 88%;
+    --accent-foreground: 25 35% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 25 45% 35%;
+
+    --radius: 0.75rem;
+
+    /* Status colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 25 30% 15%;
+    
+    --error: 0 84% 60%;
+    --error-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-warm: linear-gradient(135deg, hsl(25 45% 35%) 0%, hsl(20 50% 45%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(35 25% 96%) 0%, hsl(35 20% 92%) 100%);
+    --gradient-start: 25 45% 35%;
+    --gradient-end: 30 40% 45%;
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 8px hsla(25, 30%, 15%, 0.08);
+    --shadow-medium: 0 4px 16px hsla(25, 30%, 15%, 0.12);
+    --shadow-glow: 0 0 40px -10px;
+    
+    /* Chart colors */
+    --chart-1: 25 45% 35%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 200 80% 50%;
+    --chart-5: 280 60% 60%;
+    
+    /* Sidebar */
+    --sidebar-background: 25 30% 96%;
+    --sidebar-foreground: 25 25% 25%;
+    --sidebar-primary: 25 45% 35%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 35 25% 90%;
+    --sidebar-accent-foreground: 25 30% 20%;
+    --sidebar-border: 30 20% 85%;
+    --sidebar-ring: 25 45% 35%;
+  }
+
+  .dark {
+    --background: 25 25% 12%;
+    --foreground: 35 15% 92%;
+
+    --card: 25 20% 15%;
+    --card-foreground: 35 15% 92%;
+
+    --popover: 25 20% 15%;
+    --popover-foreground: 35 15% 92%;
+
+    --primary: 30 35% 65%;
+    --primary-foreground: 25 25% 12%;
+
+    --secondary: 25 20% 20%;
+    --secondary-foreground: 35 15% 92%;
+
+    --muted: 25 15% 22%;
+    --muted-foreground: 35 10% 60%;
+
+    --accent: 25 20% 25%;
+    --accent-foreground: 35 15% 92%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 30 35% 65%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 25 30% 15%;
+    
+    --error: 0 70% 50%;
+    --error-foreground: 0 0% 100%;
+    
+    --sidebar-background: 25 20% 15%;
+    --sidebar-foreground: 35 10% 80%;
+    --sidebar-primary: 30 35% 65%;
+    --sidebar-primary-foreground: 25 25% 12%;
+    --sidebar-accent: 25 15% 22%;
+    --sidebar-accent-foreground: 35 10% 80%;
+    --sidebar-border: 25 15% 20%;
+    --sidebar-ring: 30 35% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Better focus visibility for all interactive elements */
+  input:focus,
+  textarea:focus,
+  select:focus,
+  button:focus {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+
+  /* Enhanced focus ring for inputs */
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply ring-2 ring-primary ring-offset-2;
+  }
+
+  /* Disable mouse wheel scroll on number inputs globally */
+  input[type='number'] {
+    -moz-appearance: textfield; /* Firefox: Remove spinner arrows */
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none; /* Chrome/Safari: Remove spinner arrows */
+    margin: 0;
+  }
+
+  /* Prevent focus on scroll - additional safety */
+  input[type='number']:focus {
+    pointer-events: auto;
+  }
+
+  /* Custom scrollbar styling */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(71, 85, 105, 0.5) 0%, rgba(51, 65, 85, 0.5) 100%);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(71, 85, 105, 0.7) 0%, rgba(51, 65, 85, 0.7) 100%);
+    background-clip: content-box;
+  }
+
+  /* Scrollbar track color variations */
+  .scrollbar-track-slate-950::-webkit-scrollbar-track {
+    background-color: rgb(2 6 23);
+  }
+
+  .scrollbar-track-transparent::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .scrollbar-thumb-slate-700::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(51, 65, 85, 0.6) 0%, rgba(30, 41, 59, 0.6) 100%);
+    background-clip: content-box;
+  }
+
+  .scrollbar-thumb-slate-600::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(71, 85, 105, 0.8) 0%, rgba(51, 65, 85, 0.8) 100%);
+    background-clip: content-box;
+  }
+
+  .scrollbar-thumb-gray-300::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(209, 213, 219, 0.5) 0%, rgba(156, 163, 175, 0.5) 100%);
+    background-clip: content-box;
+  }
+
+  .scrollbar-thumb-gray-400::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(156, 163, 175, 0.7) 0%, rgba(107, 114, 128, 0.7) 100%);
+    background-clip: content-box;
+  }
+
+  /* Firefox scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(51, 65, 85, 0.5) transparent;
+  }
+
+  .scrollbar-track-slate-950 {
+    scrollbar-color: rgba(51, 65, 85, 0.6) rgb(2 6 23);
+  }
+}
+
+/* ========================================
+   GLASSMORPHISM & MODERN EFFECTS
+   ======================================== */
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 shadow-lg;
+  }
+
+  .glass-dark {
+    @apply bg-card/60 backdrop-blur-xl border border-border/30;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-glow-sm {
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.4);
+  }
+
+  .stat-glow {
+    box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.3);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 0%,
+    hsl(var(--muted-foreground) / 0.1) 50%,
+    hsl(var(--muted)) 100%
+  );
+  background-size: 200% 100%;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-slide-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.animate-slide-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.animate-slide-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.animate-slide-up-delay-4 { animation-delay: 0.4s; opacity: 0; }
